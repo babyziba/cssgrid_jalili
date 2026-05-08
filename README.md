@@ -8,13 +8,7 @@ Cat Cafe adoption cards.
 
 ## GitHub Pages
 
-After pushing this repo to GitHub, go to:
-
-Settings > Pages > Deploy from a branch > main > /root
-
-Then the site will be available at:
-
-https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+[https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/](https://babyziba.github.io/cssgrid_jalili/)
 
 ## Files
 
