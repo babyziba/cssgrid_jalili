@@ -1,0 +1,175 @@
+/* Border box declaration
+   https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: Arial, Geneva, sans-serif;
+  margin: 0;
+  background-color: #f7f2ea;
+  color: #222;
+}
+
+a {
+  color: #2772b0;
+}
+
+.wrapper {
+  width: 97%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 1rem;
+}
+
+img {
+  width: 100%;
+  max-width: 225px;
+  display: block;
+}
+
+article {
+  padding: 1rem;
+  border-radius: 10px;
+  border: 2px solid #333;
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+/* CSS Grid container.
+   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
+   display: grid turns each row into a grid container. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* gap adds space between grid cells without needing margins.
+   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/gap */
+
+/* grid-column lets an item span across columns.
+   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column */
+.col-1,
+.col-2,
+.col-3,
+.col-4,
+.col-5 {
+  min-width: 0;
+}
+
+.col-1 {
+  background-color: #a3cdd9;
+}
+
+.col-2 {
+  background-color: #fffce6;
+}
+
+.col-3 {
+  background-color: #f3d34a;
+}
+
+.col-4 {
+  background-color: #c8bfb5;
+}
+
+.col-5 {
+  background-color: #eae8ff;
+}
+
+/* This is a new grid property I added.
+   align-items controls how items sit vertically inside their grid cells.
+   stretch makes cards in the same row match the row height.
+   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/align-items */
+.row {
+  align-items: stretch;
+}
+
+/* Tablet screen sizes */
+@media only screen and (min-width: 480px) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row3 .col-1,
+  .row3 .col-3,
+  .row4 .col-4,
+  .row5 .item-pudding,
+  .row6 .col-5:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* grid-template-areas names parts of the layout.
+     I used it to move Pudding before Bean and Ink on tablet.
+     MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas */
+  .row5 {
+    grid-template-areas:
+      "pudding pudding"
+      "bean ink";
+  }
+
+  .item-pudding {
+    grid-area: pudding;
+  }
+
+  .item-bean {
+    grid-area: bean;
+  }
+
+  .item-ink {
+    grid-area: ink;
+  }
+}
+
+/* Desktop screen sizes */
+@media only screen and (min-width: 768px) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .row2 .col-2 {
+    grid-column: span 2;
+  }
+
+  .row3 .col-1 {
+    grid-column: span 1;
+  }
+
+  .row3 .col-3 {
+    grid-column: span 3;
+  }
+
+  .row4 .col-4 {
+    grid-column: 1 / -1;
+  }
+
+  .row5 {
+    grid-template-areas: "bean pudding pudding ink";
+  }
+
+  .row6 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* justify-items is another grid property not used in my old flexbox version.
+     It aligns the content horizontally inside each grid cell.
+     MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/justify-items */
+  .row6 {
+    justify-items: stretch;
+  }
+
+  .row6 .col-5:last-child {
+    grid-column: auto;
+  }
+}
