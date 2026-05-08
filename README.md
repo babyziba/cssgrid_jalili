@@ -8,7 +8,7 @@ Cat Cafe adoption cards.
 
 ## GitHub Pages
 
-[https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/](https://babyziba.github.io/cssgrid_jalili/)
+https://babyziba.github.io/cssgrid_jalili/
 
 ## Files
 
